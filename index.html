@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dealmaker's Manifesto: Architecting Your Legacy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Monochrome with Accent (#ffffff, #000000, #ededed, #212121, #006eee) -->
+    <!-- Application Structure Plan: The application is structured as a compelling narrative for a business owner considering their company's future. It moves from acknowledging their current position (Hero Section) to presenting a modern, tech-driven solution (The Architect's Blueprint). The original curriculum's modules are reimagined as interactive, benefit-focused pillars (Vision, Value, Negotiation, Transition) using tabs for easy, non-linear exploration. This structure is chosen over a linear report format to be more engaging, respectful of the user's time, and to directly map our capabilities to their core concerns—securing their legacy—making the value proposition clear and irresistible. -->
+    <!-- Visualization & Content Choices: 1. Capital Allocation (Report Info) -> Goal: Simplify complex financial strategy -> Viz: Interactive Radar Chart -> Interaction: Hover to see details on risk/reward -> Justification: Transforms a dense table into an intuitive visual, making strategic options immediately understandable. Library: Chart.js. 2. Due Diligence Leverage (Report Info) -> Goal: Show tangible value creation -> Viz: HTML/CSS diagram -> Interaction: Hover to connect findings to negotiation tactics -> Justification: Makes the abstract concept of diligence concrete and demonstrates our tactical advantage. Method: HTML/CSS/JS. 3. Post-Merger Plan (Report Info) -> Goal: Build trust and show long-term vision -> Viz: Interactive HTML timeline -> Interaction: Click phases to reveal details -> Justification: Clearly visualizes our commitment to a smooth transition post-deal, addressing a key owner anxiety. Method: HTML/CSS/JS. 4. Psychological Principles (Report Info) -> Goal: Showcase sophistication -> Viz: Flippable info cards -> Interaction: Click to reveal application -> Justification: Adds a 'wow' factor and presents our negotiation expertise as a multi-faceted skill. Method: HTML/CSS/JS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: #212121;
+        }
+        .hero-gradient {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
+        }
+        .tab-active {
+            border-color: #006eee;
+            color: #006eee;
+            font-weight: 600;
+        }
+        .tab-inactive {
+            border-color: transparent;
+            color: #212121;
+        }
+        .card-flip {
+            perspective: 1000px;
+        }
+        .card-flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card-flip.flipped .card-flip-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -0.5rem;
+            transform: translateY(-50%);
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background-color: #006eee;
+            border: 2px solid #ffffff;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 450px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <main class="container mx-auto px-4 py-8 md:py-16">
+
+        <header class="text-center min-h-screen flex flex-col justify-center">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#006eee]">Your Life's Work.</h1>
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#212121] mt-2">The Next Chapter, Architected.</h2>
+                <p class="mt-8 text-lg md:text-xl text-[#212121] max-w-3xl mx-auto">
+                    For founders in fragmented industries, the path forward isn't always clear. You've built more than a business; you've built a legacy. In an era of unprecedented change, we use proprietary data, artificial intelligence, and world-class strategy to not only preserve that legacy—but to amplify it for the future.
+                </p>
+                <a href="https://calendly.com/kb-beckeresq/30min?month=2025-09" class="mt-12 inline-block bg-[#006eee] text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-opacity-90 transition-transform transform hover:scale-105">
+                    Discover Our Blueprint
+                </a>
+            </div>
+        </header>
+
+        <section id="blueprint" class="py-16 md:py-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-[#212121]">The Architect's Blueprint</h2>
+                <p class="mt-4 text-lg text-[#212121] max-w-3xl mx-auto">Our methodology transforms the complex art of deal-making into a precise science of value creation. We've built a systematic, repeatable process designed to engineer the optimal outcome for your business. Explore the pillars of our approach.</p>
+            </div>
+
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-8 border-b border-gray-300">
+                    <nav class="flex space-x-4 sm:space-x-8 -mb-px" aria-label="Tabs">
+                        <button id="tab-vision" class="tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base tab-active" onclick="switchTab('vision')">
+                            1. Strategic Vision
+                        </button>
+                        <button id="tab-value" class="tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base tab-inactive" onclick="switchTab('value')">
+                            2. Unlocking Value
+                        </button>
+                        <button id="tab-negotiation" class="tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base tab-inactive" onclick="switchTab('negotiation')">
+                            3. Masterful Negotiation
+                        </button>
+                        <button id="tab-transition" class="tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base tab-inactive" onclick="switchTab('transition')">
+                            4. Seamless Transition
+                        </button>
+                    </nav>
+                </div>
+
+                <div id="content-vision" class="tab-content">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="prose max-w-none text-[#212121]">
+                            <h3 class="text-2xl font-semibold text-[#212121] mb-4">Charting the Optimal Path Forward</h3>
+                            <p>The most critical decision isn't just about the deal; it's about the destination. We begin by defining what success looks like for you and your company's future. Our capital allocation playbook is a governance framework that balances growth, risk, and innovation, ensuring every dollar is directed toward its most productive use.</p>
+                            <p>We leverage data-driven analysis to evaluate five core strategies, moving beyond gut-feel to create a defensible, objective plan. This isn't just financial planning; it's legacy architecture. It's about making disciplined, agile decisions that turn your business into a platform for repeatable success.</p>
+                        </div>
+                        <div>
+                            <div class="chart-container">
+                                <canvas id="strategyChart"></canvas>
+                            </div>
+                            <p class="text-center text-sm text-[#212121] mt-2">Hover over the chart to explore each strategy.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="content-value" class="tab-content hidden">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-semibold text-[#212121] mb-4">Valuation in Context: Beyond the Numbers</h3>
+                        <p class="max-w-3xl mx-auto text-[#212121] mb-8">A spreadsheet can tell you a price, but it can't tell you the value. Our financial modeling is a tool for strategic thought, a sandbox for testing hypotheses. We go beyond standard valuation to uncover the hidden assets and asymmetric information that truly define your company's worth—from unrealized synergies to the power of your proprietary technology.</p>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-white p-6 rounded-lg shadow">
+                                <h4 class="font-bold text-[#006eee] text-lg">Strategic Premium</h4>
+                                <p class="text-sm mt-2">We identify and quantify the premium a strategic buyer would pay for your market share, technology, or unique customer access.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow">
+                                <h4 class="font-bold text-[#006eee] text-lg">Asymmetric Information</h4>
+                                <p class="text-sm mt-2">We leverage proprietary insights—your unique data, pending patents, or operational advantages—to build a negotiating position of undeniable strength.</p>
+                            </div>
+                             <div class="bg-white p-6 rounded-lg shadow">
+                                <h4 class="font-bold text-[#006eee] text-lg">Macroeconomic Context</h4>
+                                <p class="text-sm mt-2">Our models are dynamic, incorporating real-time market trends, from interest rates to supply chain risks, to present a future-proof valuation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="content-negotiation" class="tab-content hidden">
+                     <div class="grid lg:grid-cols-2 gap-12 items-start">
+                        <div>
+                             <h3 class="text-2xl font-semibold text-[#212121] mb-4">The Science of Influence</h3>
+                             <p class="text-[#212121] mb-6">Negotiation is not a battle of wills; it is a scientific exploration of human psychology. We master the dynamics of the other party, leveraging proven principles to create an environment of collaboration while championing your best interests. It's about building trust, creating urgency, and guiding the conversation with tactical empathy.</p>
+                             <div class="grid grid-cols-2 gap-4">
+                                <div class="card-flip h-40" onclick="this.classList.toggle('flipped')">
+                                    <div class="card-flip-inner">
+                                        <div class="card-front bg-[#ededed] shadow-md">
+                                            <h5 class="font-bold text-[#006eee]">Authority</h5><p class="text-xs text-center mt-1">Credibility & Expertise</p>
+                                        </div>
+                                        <div class="card-back bg-[#212121] text-white">
+                                            <p class="text-xs text-center">We establish dominance through deep market knowledge and a proven track record.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-flip h-40" onclick="this.classList.toggle('flipped')">
+                                    <div class="card-flip-inner">
+                                        <div class="card-front bg-[#ededed] shadow-md">
+                                            <h5 class="font-bold text-[#006eee]">Reciprocity</h5><p class="text-xs text-center mt-1">The Power of Concession</p>
+                                        </div>
+                                        <div class="card-back bg-[#212121] text-white">
+                                            <p class="text-xs text-center">Strategic concessions create a psychological obligation, fostering collaborative outcomes.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-flip h-40" onclick="this.classList.toggle('flipped')">
+                                    <div class="card-flip-inner">
+                                        <div class="card-front bg-[#ededed] shadow-md">
+                                            <h5 class="font-bold text-[#006eee]">Social Proof</h5><p class="text-xs text-center mt-1">Consensus & Validation</p>
+                                        </div>
+                                        <div class="card-back bg-[#212121] text-white">
+                                            <p class="text-xs text-center">By showing our proposal aligns with respected industry standards, we build confidence.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-flip h-40" onclick="this.classList.toggle('flipped')">
+                                    <div class="card-flip-inner">
+                                        <div class="card-front bg-[#ededed] shadow-md">
+                                            <h5 class="font-bold text-[#006eee]">Scarcity</h5><p class="text-xs text-center mt-1">Urgency & Exclusivity</p>
+                                        </div>
+                                        <div class="card-back bg-[#212121] text-white">
+                                            <p class="text-xs text-center">A defined timeline and clear alternatives create the urgency needed for decisive action.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                             </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold text-[#212121] mb-4">Due Diligence as Leverage</h3>
+                            <p class="text-[#212121] mb-6">Due diligence is not a checkbox audit; it is the single greatest source of negotiating power. Every piece of data we uncover is a potential bargaining chip, transforming what others see as liabilities into opportunities to secure more favorable terms for you.</p>
+                            <div class="space-y-4">
+                                <div class="group bg-white p-4 rounded-lg shadow-sm transition-all hover:shadow-lg">
+                                    <p class="font-semibold text-[#212121]">Finding: <span class="font-normal">High customer churn rate.</span></p>
+                                    <p class="font-semibold text-[#006eee] opacity-0 group-hover:opacity-100 transition-opacity duration-300">Leverage: <span class="font-normal">"We must adjust our valuation to reflect the increased post-close marketing spend required to stabilize the customer base."</span></p>
+                                </div>
+                                <div class="group bg-white p-4 rounded-lg shadow-sm transition-all hover:shadow-lg">
+                                    <p class="font-semibold text-[#212121]">Finding: <span class="font-normal">Undisclosed regulatory hurdles.</span></p>
+                                    <p class="font-semibold text-[#006eee] opacity-0 group-hover:opacity-100 transition-opacity duration-300">Leverage: <span class="font-normal">"Our offer is now contingent on a price adjustment mechanism tied to achieving compliance milestones post-closing."</span></p>
+                                </div>
+                                <div class="group bg-white p-4 rounded-lg shadow-sm transition-all hover:shadow-lg">
+                                    <p class="font-semibold text-[#212121]">Finding: <span class="font-normal">Expiring key supplier contract.</span></p>
+                                    <p class="font-semibold text-[#006eee] opacity-0 group-hover:opacity-100 transition-opacity duration-300">Leverage: <span class="font-normal">"The termination of this contract necessitates a valuation adjustment to account for the disruption and cost of sourcing a new provider."</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="content-transition" class="tab-content hidden">
+                    <h3 class="text-2xl text-center font-semibold text-[#212121] mb-4">The First 100 Days: Where Value is Realized</h3>
+                    <p class="text-center text-[#212121] max-w-3xl mx-auto mb-10">A successful deal is not the finish line; it's the starting pistol. With studies showing up to 90% of acquisitions fail to deliver expected value due to poor integration, our work is only just beginning at the close. Our Post-Merger Integration (PMI) Playbook is a detailed 100-day roadmap developed during due diligence to ensure a smooth transition, capture synergies, and honor your company's culture.</p>
+                    <div class="relative pl-8 border-l-2 border-dashed border-[#ededed]">
+                        <div id="timeline-item-1" class="timeline-item mb-10 cursor-pointer" onclick="toggleTimeline(1)">
+                            <h4 class="font-bold text-[#006eee]">Phase 1: Pre-Signing</h4>
+                            <div id="timeline-details-1" class="text-sm text-[#212121] mt-1 max-h-0 overflow-hidden transition-all duration-500">Define integration strategy & governance. Set up Integration Management Office (IMO). Begin cultural assessments to identify risks and alignment opportunities.</div>
+                        </div>
+                        <div id="timeline-item-2" class="timeline-item mb-10 cursor-pointer" onclick="toggleTimeline(2)">
+                            <h4 class="font-bold text-[#006eee]">Phase 2: Day 1-30</h4>
+                            <div id="timeline-details-2" class="text-sm text-[#212121] mt-1 max-h-0 overflow-hidden transition-all duration-500">Execute Day 1 communication plan to align teams. Ensure business continuity. Prioritize quick wins to build momentum and initiate key talent retention measures.</div>
+                        </div>
+                        <div id="timeline-item-3" class="timeline-item mb-10 cursor-pointer" onclick="toggleTimeline(3)">
+                            <h4 class="font-bold text-[#006eee]">Phase 3: Day 31-100</h4>
+                            <div id="timeline-details-3" class="text-sm text-[#212121] mt-1 max-h-0 overflow-hidden transition-all duration-500">Align key functional areas (finance, IT, HR). Begin operational integration of workflows and supply chains. Track synergy realization against pre-defined KPIs.</div>
+                        </div>
+                        <div id="timeline-item-4" class="timeline-item cursor-pointer" onclick="toggleTimeline(4)">
+                            <h4 class="font-bold text-[#006eee]">Phase 4: Post-100 Days</h4>
+                            <div id="timeline-details-4" class="text-sm text-[#212121] mt-1 max-h-0 overflow-hidden transition-all duration-500">Finalize the target operating model. Institutionalize the newly integrated culture. Conduct a post-mortem review of the integration process to institutionalize learning.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="casestudies" class="py-16 md:py-24 bg-[#ededed] rounded-2xl">
+            <div class="text-center mb-12 max-w-3xl mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-[#212121]">Lessons in Value: Creation & Destruction</h2>
+                <p class="mt-4 text-lg text-[#212121]">Wisdom is gained by studying the outcomes of others. We analyze high-profile M&A cases to internalize the blueprints for success and the warnings of failure, ensuring every decision is informed by real-world precedent.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto px-4">
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="font-bold text-xl text-[#006eee]">Value Creation: Microsoft/LinkedIn</h3>
+                    <p class="mt-2 text-[#212121]">A decentralized approach allowed LinkedIn to preserve its unique culture while leveraging Microsoft's resources. The deal succeeded by balancing integration with autonomy.</p>
+                    <p class="mt-4 font-semibold text-sm text-[#006eee]">Key Takeaway: Respecting culture is paramount. The right partnership amplifies strengths without erasing identity.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="font-bold text-xl text-[#006eee]">Value Creation: Disney/Pixar</h3>
+                    <p class="mt-2 text-[#212121]">An opportunistic deal born from recognizing immense and logical synergies. A case where the strategic fit was so powerful it justified a significant premium.</p>
+                    <p class="mt-4 font-semibold text-sm text-[#006eee]">Key Takeaway: The best deals often feel inevitable. When synergies are clear, act decisively.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="font-bold text-xl text-[#212121]">Value Destruction: Verizon/Yahoo</h3>
+                    <p class="mt-2 text-[#212121]">A cautionary tale of cultural clash. The failure to integrate a traditional telecom giant with a pioneering internet firm led to massive write-downs.</p>
+                    <p class="mt-4 font-semibold text-sm text-[#006eee]">Key Takeaway: Without cultural alignment and a clear integration strategy, even the most compelling financial thesis will fail.</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="text-center py-16 md:py-24 mt-16">
+            <h2 class="text-3xl md:text-5xl font-bold text-[#006eee]">Ready to Architect Your Legacy?</h2>
+            <p class="mt-6 text-lg text-[#212121] max-w-2xl mx-auto">The next chapter of your company's story is waiting to be written. Let's build it together with precision, intelligence, and a relentless focus on value. Schedule a confidential consultation to explore the future of your life's work.</p>
+            <a href="https://calendly.com/kb-beckeresq/30min?month=2025-09" class="mt-10 inline-block bg-[#006eee] text-white font-semibold py-4 px-10 rounded-lg shadow-xl hover:bg-opacity-90 transition-transform transform hover:scale-105">
+                Begin the Conversation
+            </a>
+        </footer>
+    </main>
+
+    <script>
+        const tabs = ['vision', 'value', 'negotiation', 'transition'];
+        
+        function switchTab(activeTab) {
+            tabs.forEach(tab => {
+                const tabButton = document.getElementById(`tab-${tab}`);
+                const tabContent = document.getElementById(`content-${tab}`);
+
+                if (tab === activeTab) {
+                    tabButton.classList.remove('tab-inactive');
+                    tabButton.classList.add('tab-active');
+                    tabContent.classList.remove('hidden');
+                } else {
+                    tabButton.classList.remove('tab-active');
+                    tabButton.classList.add('tab-inactive');
+                    tabContent.classList.add('hidden');
+                }
+            });
+        }
+
+        function toggleTimeline(id) {
+            const details = document.getElementById(`timeline-details-${id}`);
+            const item = document.getElementById(`timeline-item-${id}`);
+            if (details.style.maxHeight && details.style.maxHeight !== '0px') {
+                details.style.maxHeight = '0px';
+                item.querySelector('h4').classList.remove('text-[#006eee]');
+            } else {
+                details.style.maxHeight = details.scrollHeight + "px";
+                item.querySelector('h4').classList.add('text-[#006eee]');
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('strategyChart').getContext('2d');
+            const data = {
+                labels: ['Organic Growth', 'M&A', 'Debt Repayment', 'Dividends', 'Stock Buybacks'],
+                datasets: [{
+                    label: 'Risk Profile',
+                    data: [3, 9, 2, 2, 4],
+                    backgroundColor: 'rgba(0, 110, 238, 0.2)',
+                    borderColor: 'rgba(0, 110, 238, 1)',
+                    pointBackgroundColor: 'rgba(0, 110, 238, 1)',
+                    pointBorderColor: '#ffffff',
+                    pointHoverBackgroundColor: '#ffffff',
+                    pointHoverBorderColor: 'rgba(0, 110, 238, 1)'
+                }, {
+                    label: 'Potential Return',
+                    data: [7, 10, 3, 4, 5],
+                    backgroundColor: 'rgba(33, 33, 33, 0.2)',
+                    borderColor: 'rgba(33, 33, 33, 1)',
+                    pointBackgroundColor: 'rgba(33, 33, 33, 1)',
+                    pointBorderColor: '#ffffff',
+                    pointHoverBackgroundColor: '#ffffff',
+                    pointHoverBorderColor: 'rgba(33, 33, 33, 1)'
+                }]
+            };
+
+            const strategyChart = new Chart(ctx, {
+                type: 'radar',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    elements: {
+                        line: {
+                            borderWidth: 3
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(33, 33, 33, 0.2)'
+                            },
+                            grid: {
+                                color: 'rgba(33, 33, 33, 0.2)'
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 12,
+                                    family: 'Poppins'
+                                },
+                                color: '#212121'
+                            },
+                            ticks: {
+                                backdropColor: '#ffffff',
+                                color: '#212121'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: 'Poppins'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            enabled: true,
+                             bodyFont: {
+                                family: 'Poppins'
+                            },
+                            titleFont: {
+                                family: 'Poppins'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
